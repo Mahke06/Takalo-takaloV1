@@ -1,0 +1,16 @@
+CREATE DATABASE takalo;
+USE takalo;
+
+CREATE TABLE users(
+id INT AUTO_INCREMENT PRIMARY KEY,
+nom VARCHAR(100),
+email VARCHAR(100),
+password VARCHAR(255)
+);
+
+CREATE TABLE objets(
+id INT AUTO_INCREMENT PRIMARY KEY,
+nom VARCHAR(100),
+description TEXT,
+user_id INT
+);
