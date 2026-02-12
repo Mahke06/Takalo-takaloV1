@@ -2,9 +2,25 @@
 require_once __DIR__.'/../config/database.php';
 
 class User {
+
     public static function create($nom,$email,$password){
-        $db = Database::connect();
-        $sql = $db->prepare("INSERT INTO users(nom,email,password) VALUES(?,?,?)");
-        return $sql->execute([$nom,$email,password_hash($password,PASSWORD_DEFAULT)]);
+        $sql="INSERT INTO users(nom,email,password)
+              VALUES (?,?,MD5(?))";
+        Database::getConnection()->prepare($sql)
+            ->execute([$nom,$email,$password]);
+    }
+
+    public static function login($email,$password){
+        $sql="SELECT * FROM users
+              WHERE email=? AND password=MD5(?)";
+        $stmt=Database::getConnection()->prepare($sql);
+        $stmt->execute([$email,$password]);
+        return $stmt->fetch(PDO::FETCH_ASSOC);
+    }
+
+    public static function count(){
+        return Database::getConnection()
+            ->query("SELECT COUNT(*) FROM users")
+            ->fetchColumn();
     }
 }
