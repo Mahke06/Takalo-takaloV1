@@ -15,7 +15,8 @@ class AuthController {
     }
     
     public function loginPost(){
-        $email = $_POST['email'] ?? '';
+        $email = strtolower(trim($_POST['email'] ?? '')); 
+        //$email = $_POST['email'] ?? '';
         $password = $_POST['password'] ?? '';
         
         if(empty($email) || empty($password)){
@@ -49,7 +50,8 @@ class AuthController {
     
     public function registerPost(){
         $nom = $_POST['nom'] ?? '';
-        $email = $_POST['email'] ?? '';
+        $email = strtolower(trim($_POST['email'] ?? ''));  
+        // $email = $_POST['email'] ?? '';
         $password = $_POST['password'] ?? '';
         $confirm = $_POST['confirm_password'] ?? '';
         

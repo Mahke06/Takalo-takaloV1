@@ -38,6 +38,7 @@ Flight::route('POST /register', function () {
 Flight::route('/logout', function () {
     session_destroy();
     Flight::redirect('/login');
+    exit;
 });
 
 Flight::route('/dashboard', function () {

@@ -6,8 +6,8 @@
 
     <div class="row justify-content-center">
         <div class="col-md-8">
-            <div class="form-card">
-                <form method="POST" action="/add-objet" enctype="multipart/form-data">
+            <div class="form-card"> 
+               <form method="POST" action="/add-objet" enctype="multipart/form-data" id="addObjetForm">
                     <div class="mb-4">
                         <label class="form-label fw-bold">Titre de l'objet *</label>
                         <input type="text" class="form-control form-control-lg" name="titre" placeholder="Ex: iPhone 12 Pro" required>

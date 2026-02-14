@@ -142,3 +142,20 @@ function formatPrice(price) {
 function confirmAction(message) {
     return confirm(message);
 }
+
+const addForm = document.getElementById('addObjetForm');
+if(addForm) {
+    let isSubmitting = false;
+    addForm.addEventListener('submit', function(e) {
+        if(isSubmitting) {
+            e.preventDefault();
+            return false;
+        }
+        isSubmitting = true;
+        const btn = this.querySelector('button[type="submit"]');
+        if(btn) {
+            btn.disabled = true;
+            btn.innerHTML = '<span>⏳</span> Ajout en cours...';
+        }
+    });
+}

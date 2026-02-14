@@ -26,6 +26,12 @@ class ObjetController {
     public function addPost(){
         $this->checkAuth();
         
+        if(isset($_SESSION['last_objet_add']) && (time() - $_SESSION['last_objet_add']) < 3){
+            $_SESSION['error'] = "Veuillez patienter avant d'ajouter un autre objet";
+            Flight::redirect('/mes-objets');
+            return;
+        }
+
         $titre = $_POST['titre'] ?? '';
         $description = $_POST['description'] ?? '';
         $prix = $_POST['prix'] ?? 0;
@@ -53,7 +59,8 @@ class ObjetController {
             
             foreach($_FILES['photos']['tmp_name'] as $key => $tmp_name){
                 if(!empty($tmp_name)){
-                    $filename = time() . '_' . $key . '_' . basename($_FILES['photos']['name'][$key]);
+                    $filename = time() . '_' . uniqid() . '_' . basename($_FILES['photos']['name'][$key]);
+                    // $filename = time() . '_' . $key . '_' . basename($_FILES['photos']['name'][$key]);
                     $filepath = $upload_dir . $filename;
                     
                     if(move_uploaded_file($tmp_name, $filepath)){
@@ -62,6 +69,9 @@ class ObjetController {
                 }
             }
         }
+
+        // AJOUTER À LA FIN (juste avant le redirect final)
+        $_SESSION['last_objet_add'] = time();
         
         $_SESSION['success'] = "Objet ajouté avec succès";
         Flight::redirect('/mes-objets');
