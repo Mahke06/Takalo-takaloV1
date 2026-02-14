@@ -1,16 +1,26 @@
 <?php
+
 class Database {
-    private static $pdo;
+
+    private static $pdo = null;
 
     public static function getConnection() {
-        if (!self::$pdo) {
+
+        if (self::$pdo === null) {
+
+            // Charger config
+            $config = require __DIR__ . '/config.php';
+            $db = $config['database'];
+
             self::$pdo = new PDO(
-                "mysql:host=localhost;dbname=takalo;charset=utf8",
-                "root",
-                ""
+                "mysql:host={$db['host']};dbname={$db['dbname']};charset=utf8",
+                $db['user'],
+                $db['password']
             );
+
             self::$pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
         }
+
         return self::$pdo;
     }
 }
