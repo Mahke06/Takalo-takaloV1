@@ -21,9 +21,29 @@ class Categorie {
             ->execute([$nom]);
     }
     
+    public static function update($id, $nom){
+        Database::getConnection()
+            ->prepare("UPDATE categories SET nom = ? WHERE id = ?")
+            ->execute([$nom, $id]);
+    }
+    
     public static function delete($id){
         Database::getConnection()
             ->prepare("DELETE FROM categories WHERE id = ?")
             ->execute([$id]);
+    }
+    
+    public static function hasObjects($id){
+        $stmt = Database::getConnection()->prepare(
+            "SELECT COUNT(*) FROM objets WHERE categorie_id = ?"
+        );
+        $stmt->execute([$id]);
+        return $stmt->fetchColumn() > 0;
+    }
+    
+    public static function count(){
+        return Database::getConnection()
+            ->query("SELECT COUNT(*) FROM categories")
+            ->fetchColumn();
     }
 }

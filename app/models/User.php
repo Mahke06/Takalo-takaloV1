@@ -27,9 +27,24 @@ class User {
         return $stmt->fetch(PDO::FETCH_ASSOC);
     }
     
+    public static function all(){
+        $sql = "SELECT u.*, 
+                (SELECT COUNT(*) FROM objets WHERE user_id = u.id) as nb_objets,
+                (SELECT COUNT(*) FROM echanges WHERE user_propose_id = u.id AND statut = 'accepte') as nb_echanges
+                FROM users u 
+                ORDER BY u.created_at DESC";
+        return Database::getConnection()->query($sql)->fetchAll(PDO::FETCH_ASSOC);
+    }
+    
     public static function count(){
         return Database::getConnection()
             ->query("SELECT COUNT(*) FROM users")
             ->fetchColumn();
+    }
+    
+    public static function getRecent($limit = 5){
+        $limit = (int)$limit;
+        $sql = "SELECT * FROM users ORDER BY created_at DESC LIMIT $limit";
+        return Database::getConnection()->query($sql)->fetchAll(PDO::FETCH_ASSOC);
     }
 }

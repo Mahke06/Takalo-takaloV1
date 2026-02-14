@@ -39,20 +39,31 @@ class AdminController {
     }
     
     public function addCategory(){
-        $this->checkAdmin();
-        
-        $nom = $_POST['nom'] ?? '';
-        
-        if(empty($nom)){
-            $_SESSION['error'] = "Le nom de la catégorie est requis";
-            Flight::redirect('/admin/categories');
-            return;
-        }
-        
-        Categorie::create($nom);
-        $_SESSION['success'] = "Catégorie ajoutée avec succès";
+    $this->checkAdmin();
+    
+    // AJOUTER AU DÉBUT
+    if(isset($_SESSION['last_category_add']) && (time() - $_SESSION['last_category_add']) < 3){
+        $_SESSION['error'] = "Veuillez patienter avant d'ajouter une autre catégorie";
         Flight::redirect('/admin/categories');
+        return;
     }
+    
+    $nom = $_POST['nom'] ?? '';
+    
+    if(empty($nom)){
+        $_SESSION['error'] = "Le nom de la catégorie est requis";
+        Flight::redirect('/admin/categories');
+        return;
+    }
+    
+    Categorie::create($nom);
+    
+    // AJOUTER AVANT LE REDIRECT
+    $_SESSION['last_category_add'] = time();
+    
+    $_SESSION['success'] = "Catégorie ajoutée avec succès";
+    Flight::redirect('/admin/categories');
+}
     
     public function editCategory($id){
         $this->checkAdmin();

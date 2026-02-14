@@ -1,1 +1,1 @@
-user|a:6:{s:2:"id";i:4;s:3:"nom";s:5:"Kenny";s:5:"email";s:15:"kenny@gmail.com";s:8:"password";s:32:"c35c63a60637bb06c13da9312ec35d95";s:8:"is_admin";i:0;s:10:"created_at";s:19:"2026-02-14 08:59:39";}
+user|a:6:{s:2:"id";i:1;s:3:"nom";s:5:"Admin";s:5:"email";s:16:"admin@takalo.com";s:8:"password";s:32:"21232f297a57a5a743894a0e4a801fc3";s:8:"is_admin";i:1;s:10:"created_at";s:19:"2026-02-11 17:46:28";}last_category_add|i:1771107149;

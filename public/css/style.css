@@ -889,3 +889,276 @@ body {
     background: linear-gradient(135deg, #dc2626, #b91c1c) !important;
     transform: translateY(-2px);
 }
+
+.admin-header {
+    background: white;
+    padding: 2rem;
+    border-radius: 16px;
+    margin-bottom: 2rem;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.admin-header h2 {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+    color: var(--dark);
+}
+
+.admin-icon {
+    font-size: 2rem;
+}
+
+.stat-card {
+    background: white;
+    padding: 2rem;
+    border-radius: 16px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    transition: all 0.3s;
+    border-left: 5px solid var(--primary);
+}
+
+.stat-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+}
+
+.stat-users {
+    border-left-color: #3b82f6;
+}
+
+.stat-echanges {
+    border-left-color: #10b981;
+}
+
+.stat-categories {
+    border-left-color: #f59e0b;
+}
+
+.stat-icon {
+    font-size: 3.5rem;
+    opacity: 0.8;
+}
+
+.stat-content h3 {
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin: 0;
+    color: var(--primary);
+}
+
+.stat-content p {
+    margin: 0;
+    color: var(--gray);
+    font-size: 0.95rem;
+}
+
+.admin-menu-card {
+    background: white;
+    padding: 2rem;
+    border-radius: 16px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    text-align: center;
+    transition: all 0.3s;
+    text-decoration: none;
+    color: var(--dark);
+    display: block;
+}
+
+.admin-menu-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+    color: var(--primary);
+}
+
+.menu-icon {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+    display: block;
+}
+
+.admin-menu-card h5 {
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+}
+
+.admin-menu-card p {
+    color: var(--gray);
+    margin: 0;
+    font-size: 0.9rem;
+}
+
+.activity-card {
+    background: white;
+    padding: 2rem;
+    border-radius: 16px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.activity-card h4 {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 1.5rem;
+    font-weight: 600;
+}
+
+.activity-list {
+    max-height: 400px;
+    overflow-y: auto;
+}
+
+.activity-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem;
+    background: var(--light);
+    border-radius: 8px;
+    margin-bottom: 0.75rem;
+    transition: all 0.3s;
+}
+
+.activity-item:hover {
+    background: #e5e7eb;
+    transform: translateX(5px);
+}
+
+.activity-info strong {
+    display: block;
+    color: var(--dark);
+    margin-bottom: 0.25rem;
+}
+
+.activity-info small {
+    color: var(--gray);
+    font-size: 0.85rem;
+}
+
+.activity-date {
+    font-size: 0.85rem;
+    color: var(--gray);
+}
+
+.badge-status {
+    padding: 0.4rem 0.8rem;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+.status-en_attente {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+.status-accepte {
+    background: #d1fae5;
+    color: #065f46;
+}
+
+.status-refuse {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+.table-card {
+    background: white;
+    padding: 2rem;
+    border-radius: 16px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.table-card h4 {
+    font-weight: 600;
+    margin-bottom: 1.5rem;
+}
+
+.table {
+    margin-bottom: 0;
+}
+
+.table thead {
+    background: var(--light);
+}
+
+.table thead th {
+    border: none;
+    color: var(--dark);
+    font-weight: 600;
+    padding: 1rem;
+}
+
+.table tbody td {
+    padding: 1rem;
+    vertical-align: middle;
+}
+
+.table-hover tbody tr:hover {
+    background: var(--light);
+}
+
+.info-card {
+    background: linear-gradient(135deg, var(--primary), #764ba2);
+    color: white;
+    padding: 2rem;
+    border-radius: 16px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.info-card h5 {
+    font-weight: 600;
+    margin-bottom: 1rem;
+}
+
+.mini-stat {
+    background: rgba(255, 255, 255, 0.2);
+    padding: 1.5rem;
+    border-radius: 12px;
+    text-align: center;
+    backdrop-filter: blur(10px);
+}
+
+.mini-stat-value {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: white;
+}
+
+.mini-stat-label {
+    font-size: 0.9rem;
+    color: rgba(255, 255, 255, 0.9);
+    margin-top: 0.5rem;
+}
+
+.mini-stat-success {
+    background: rgba(16, 185, 129, 0.3);
+}
+
+.mini-stat-warning {
+    background: rgba(245, 158, 11, 0.3);
+}
+
+.mini-stat-danger {
+    background: rgba(239, 68, 68, 0.3);
+}
+
+.modal-content {
+    border-radius: 16px;
+    border: none;
+}
+
+.modal-header {
+    background: var(--primary);
+    color: white;
+    border-radius: 16px 16px 0 0;
+}
+
+.modal-header .btn-close {
+    filter: brightness(0) invert(1);
+}
